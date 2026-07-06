@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>فحص الجهاز</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            color: rgb(0, 255, 0);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #top {
+            display: none;
+        }
+
+        #text {
+            flex: 1;
+            width: 100%;
+            background: black;
+            padding: 15px;
+            overflow-y: auto;
+            word-wrap: break-word;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        #text::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        #textarea {
+            width: 100%;
+            height: 70px;
+            background: none;
+            resize: none;
+            border: none;
+            outline: none;
+            color: rgb(0, 255, 0);
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            background: #00ff00;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff00;
+            margin-bottom: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 2px;
+        }
+
+        .danger {
+            color: #ff0000;
+            font-size: 20px;
+            text-align: center;
+            animation: blink 0.5s infinite;
+            font-weight: bold;
+        }
+
+        .danger-small {
+            color: #ff0000;
+            font-size: 16px;
+            text-align: center;
+            animation: blink 0.5s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            #text {
+                font-size: 12px;
+                padding: 8px;
+            }
+            #textarea {
+                height: 50px;
+                font-size: 12px;
+            }
+            .title {
+                font-size: 16px;
+            }
+            .btn {
+                font-size: 12px;
+                padding: 10px 20px;
+            }
+            .danger {
+                font-size: 16px;
+            }
+            .danger-small {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top" id="top"></div>
+    <div class="bottom" id="text">
+        <div class="title">⚡ فحص الجهاز ⚡</div>
+        اضغط للبدء في فحص جهازك <br> 
+        <textarea id="textarea" onchange="changed()" autofocus>></textarea>
+        <button class="btn" onclick="begin()">▶ ابدأ الفحص</button>
+    </div>
+
+    <script>
+        let text = document.getElementById('text');
+        let input_text = document.getElementById('textarea');
+
+        // دوال لتوليد حروف إنجليزية عشوائية
+        function generateRandomLetter() {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/~`';
+            return letters[Math.floor(Math.random() * letters.length)];
+        }
+
+        function startBottom() {
+            let textLine = '';
+            for (let i = 0; i < 60; i++) {
+                textLine += generateRandomLetter();
+            }
+            text.innerHTML += textLine + '<br>';
+            text.scrollTop = text.scrollHeight;
+        }
+
+        function get_interval() {
+            return 80;
+        }
+
+        function begin() {
+            // مسح الشاشة
+            text.innerHTML = '';
+            
+            // العنوان
+            text.innerHTML += '<div class="title">⚡ فحص الجهاز ⚡</div>';
+            
+            // توليد حروف أولية
+            let initialText = '';
+            for (let i = 0; i < 150; i++) {
+                initialText += generateRandomLetter();
+                if (i % 40 === 0 && i > 0) {
+                    initialText += '<br>';
+                }
+            }
+            text.innerHTML += initialText + '<br><br>';
+            
+            text.scrollTop = text.scrollHeight;
+
+            // بدء الحروف العشوائية المستمرة
+            const startedBottom = setInterval(startBottom, get_interval());
+            
+            // بعد 10 ثواني تظهر رسائل الفحص
+            setTimeout(function() {
+                clearInterval(startedBottom);
+                
+                // رسائل الفحص بالعربي
+                let messages = [
+                    '> جاري فحص ملفات النظام...',
+                    '> جاري فحص بيانات المستخدم...',
+                    '> جاري فحص الصور...',
+                    '> جاري فحص الفيديوهات...',
+                    '> جاري فحص المكالمات...',
+                    '> جاري فحص الرسائل...',
+                    '> جاري فحص التطبيقات...',
+                    '> جاري فحص الشبكة...',
+                    '> جاري اختراق الجهاز...',
+                    '> تم اختراق الجهاز بنجاح 🔓',
+                    '> الجهاز غير آمن ⚠️'
+                ];
+                
+                let index = 0;
+                let interval = setInterval(function() {
+                    if (index < messages.length) {
+                        let randomChars = '';
+                        for (let i = 0; i < 30; i++) {
+                            randomChars += generateRandomLetter();
+                        }
+                        text.innerHTML += '<br>' + randomChars;
+                        text.innerHTML += '<br> ' + messages[index];
+                        text.scrollTop = text.scrollHeight;
+                        index++;
+                    } else {
+                        clearInterval(interval);
+                        
+                        // رسالة الخطر النهائية
+                        text.innerHTML += '<br><br>';
+                        text.innerHTML += '<div class="danger">⚠️ تنبيه: جهازك مخترق ⚠️</div>';
+                        text.innerHTML += '<div class="danger-small">🔴 تم اختراق جميع بياناتك 🔴</div>';
+                        
+                        text.scrollTop = text.scrollHeight;
+                        
+                        // إضافة textarea جديد
+                        let myDiv = document.createElement('textarea');
+                        myDiv.id = 'textarea';
+                        myDiv.style.width = '100%';
+                        myDiv.style.height = '50px';
+                        myDiv.style.background = 'none';
+                        myDiv.style.resize = 'none';
+                        myDiv.style.border = 'none';
+                        myDiv.style.outline = 'none';
+                        myDiv.style.color = 'rgb(0, 255, 0)';
+                        myDiv.style.overflow = 'hidden';
+                        myDiv.style.fontFamily = "'Courier New', Courier, monospace";
+                        myDiv.style.fontSize = '12px';
+                        myDiv.style.fontWeight = 'bold';
+                        myDiv.style.letterSpacing = '0.5px';
+                        text.appendChild(myDiv);
+                        text.scrollTop = text.scrollHeight;
+                    }
+                }, 1000);
+                
+            }, 10000);
+        }
+
+        function changed() {
+            let input_text = document.getElementById('textarea');
+            if (input_text.value.startsWith(">")) {
+                input_text.value = input_text.value;
+            }
+        }
+
+        input_text.addEventListener('click', () => {
+            input_text.focus();
+        });
+
+        input_text.addEventListener('change', () => {
+            if (!input_text.value.startsWith(">")) {
+                input_text.value = '>' + input_text.value;
+            }
+        });
+
+        // تشغيل تلقائي بعد 1.5 ثانية
+        setTimeout(function() {
+            begin();
+        }, 1500);
+    </script>
+</body>
+</html>>>
